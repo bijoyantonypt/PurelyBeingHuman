@@ -1,7 +1,14 @@
 {
   "publicationUrl": "https://medium.com/purely-being-human",
-  "fetchedAt": "2026-12-10T20:25:50.566Z",
+  "fetchedAt": "2026-12-11T21:33:42.671Z",
   "articles": [
+    {
+      "title": "THE COMPOUND EFFECT",
+      "url": "https://medium.com/purely-being-human/the-compound-effect-8dd49750b647?source=rss----48be4a223360---4",
+      "publishedAt": "2026-12-11T09:23:36.000Z",
+      "summary": "Small Choices, Consistent Actions and Time… The Secret Behind Extraordinary Success",
+      "image": "https://cdn-images-1.medium.com/max/495/1*CHxGyX8QRKnokBaMLF3YZA.png"
+    },
     {
       "title": "JUSTICE MUST NOT ONLY BE DONE; IT MUST ALSO BE SEEN TO BE DONE",
       "url": "https://medium.com/purely-being-human/justice-must-not-only-be-done-it-must-also-be-seen-to-be-done-d77df0f655ae?source=rss----48be4a223360---4",
@@ -64,13 +71,6 @@
       "publishedAt": "2026-11-22T09:38:10.000Z",
       "summary": "Sometimes, the biggest obstacle to finding the truth is our refusal to question whether what we are looking for exists in the first place.",
       "image": "https://cdn-images-1.medium.com/max/627/1*XTfNzJmBRYSjcGsnp6BMYw.png"
-    },
-    {
-      "title": "Knowing Is Not Understanding: Are We Seeing Reality or Merely Our Perception of It?",
-      "url": "https://medium.com/purely-being-human/knowing-is-not-understanding-are-we-seeing-reality-or-merely-our-perception-of-it-62325e25a234?source=rss----48be4a223360---4",
-      "publishedAt": "2026-11-21T07:15:32.000Z",
-      "summary": "The difference between receiving information and discovering its meaning",
-      "image": "https://cdn-images-1.medium.com/max/601/1*7tDu15sPn0dQzHOLTW_7JQ.png"
     }
   ]
 }
