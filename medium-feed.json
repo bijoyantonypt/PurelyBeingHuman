@@ -1,7 +1,14 @@
 {
   "publicationUrl": "https://medium.com/purely-being-human",
-  "fetchedAt": "2026-12-11T21:33:42.671Z",
+  "fetchedAt": "2026-12-12T20:16:43.817Z",
   "articles": [
+    {
+      "title": "The Slow Joy Revolution",
+      "url": "https://medium.com/purely-being-human/the-slow-joy-revolution-b741c67e1b5e?source=rss----48be4a223360---4",
+      "publishedAt": "2026-12-12T07:09:18.000Z",
+      "summary": "Why Instant Gratification Is Stealing Our Happiness… and How to Get It Back",
+      "image": "https://cdn-images-1.medium.com/max/645/1*2MOuDEbXG2EnZ7dHu2IoEA.png"
+    },
     {
       "title": "THE COMPOUND EFFECT",
       "url": "https://medium.com/purely-being-human/the-compound-effect-8dd49750b647?source=rss----48be4a223360---4",
@@ -64,13 +71,6 @@
       "publishedAt": "2026-11-23T11:07:51.000Z",
       "summary": "Democracy is not merely about conducting elections and declaring winners. It is about respecting the people’s verdict, even when the result goes against those in power.",
       "image": "https://cdn-images-1.medium.com/max/569/1*WHZ-WcrykGg6eOc3oL9FSQ.png"
-    },
-    {
-      "title": "The Search for the Missing Buffalo: How We Chase What Does Not Exist",
-      "url": "https://medium.com/purely-being-human/the-search-for-the-missing-buffalo-how-we-chase-what-does-not-exist-f3ede49f7749?source=rss----48be4a223360---4",
-      "publishedAt": "2026-11-22T09:38:10.000Z",
-      "summary": "Sometimes, the biggest obstacle to finding the truth is our refusal to question whether what we are looking for exists in the first place.",
-      "image": "https://cdn-images-1.medium.com/max/627/1*XTfNzJmBRYSjcGsnp6BMYw.png"
     }
   ]
 }
