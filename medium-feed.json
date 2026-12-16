@@ -1,7 +1,14 @@
 {
   "publicationUrl": "https://medium.com/purely-being-human",
-  "fetchedAt": "2026-12-14T21:50:02.453Z",
+  "fetchedAt": "2026-12-16T00:50:06.687Z",
   "articles": [
+    {
+      "title": "THE COURAGE TO SPEAK UP",
+      "url": "https://medium.com/purely-being-human/the-courage-to-speak-up-3f8c34c7465b?source=rss----48be4a223360---4",
+      "publishedAt": "2026-12-15T07:26:20.000Z",
+      "summary": "Why remaining silent in the face of injustice is itself a failure of social responsibility",
+      "image": "https://cdn-images-1.medium.com/max/460/1*9VVUXodiAlt6jEjoD7ySLg.png"
+    },
     {
       "title": "The Slow Joy Revolution",
       "url": "https://medium.com/purely-being-human/the-slow-joy-revolution-b741c67e1b5e?source=rss----48be4a223360---4",
@@ -64,13 +71,6 @@
       "publishedAt": "2026-11-24T05:01:40.000Z",
       "summary": "When murderers and rapists become heroes because of their political or ideological affiliations, democracy loses its moral foundation.",
       "image": "https://cdn-images-1.medium.com/max/562/1*_f88nnyxgJhhKaE8rAsTPA.png"
-    },
-    {
-      "title": "When the Ballot Is Defeated by Power",
-      "url": "https://medium.com/purely-being-human/when-the-ballot-is-defeated-by-power-d30d8a696d2b?source=rss----48be4a223360---4",
-      "publishedAt": "2026-11-23T11:07:51.000Z",
-      "summary": "Democracy is not merely about conducting elections and declaring winners. It is about respecting the people’s verdict, even when the result goes against those in power.",
-      "image": "https://cdn-images-1.medium.com/max/569/1*WHZ-WcrykGg6eOc3oL9FSQ.png"
     }
   ]
 }
