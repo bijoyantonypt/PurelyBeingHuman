@@ -4,7 +4,7 @@ import path from 'path';
 const publicationUrl = 'https://medium.com/purely-being-human';
 const rssUrl = 'https://medium.com/feed/purely-being-human';
 const outputPath = path.join(process.cwd(), 'medium-feed.json');
-const earliestAllowedDate = new Date('2026-04-23T00:00:00.000Z');
+const earliestAllowedDate = new Date('2026-04-18T00:00:00.000Z');
 
 const CATEGORY_RULES = [
   ['caracas', 'Responsibility', 'Global Ethics & Peace'],
