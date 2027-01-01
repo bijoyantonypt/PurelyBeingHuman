@@ -211,24 +211,31 @@ async function fetchLatestArticles() {
     });
 }
 
+function getArticleKey(rawUrl) {
+  const cleaned = cleanArticleUrl(rawUrl);
+  const idMatch = cleaned.match(/-([a-f0-9]{10,12})(?:\/|$)/i);
+  return idMatch ? idMatch[1].toLowerCase() : cleaned;
+}
+
 try {
   const existing = loadExistingArticles();
   const latest = await fetchLatestArticles();
 
   const merged = new Map();
   for (const article of existing) {
-    merged.set(article.url, article);
+    merged.set(getArticleKey(article.url), article);
   }
   for (const article of latest) {
-    const prev = merged.get(article.url) || {};
-    merged.set(article.url, {
+    const key = getArticleKey(article.url);
+    const prev = merged.get(key) || {};
+    merged.set(key, {
       ...prev,
       ...article,
-      // Preserve curated pillar/subtopic and archived image URLs on already archived articles
+      // Prefer publication URL from RSS, preserve curated pillar/subtopic/image/readTime
       pillar: prev.pillar || article.pillar,
       subtopic: prev.subtopic || article.subtopic,
-      ...((article.image || prev.image) ? { image: article.image || prev.image } : {}),
-      ...((article.readTime || prev.readTime) ? { readTime: article.readTime || prev.readTime } : {}),
+      ...((prev.image || article.image) ? { image: prev.image || article.image } : {}),
+      ...((prev.readTime || article.readTime) ? { readTime: prev.readTime || article.readTime } : {}),
     });
   }
 
