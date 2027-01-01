@@ -163,13 +163,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   const articles = rawArticles.map((article) => {
     const displayTitle = normalizeHeadline(article.title);
     const { pillar, subtopic } = classifyArticle({ ...article, title: displayTitle });
+    const rawImg = article.image ? safeUrl(article.image) : '';
+    const image = /^https?:\/\//i.test(rawImg) ? rawImg : '';
     return {
       title: displayTitle,
       url: safeUrl(article.url),
       publishedAt: article.publishedAt || '',
       formattedDate: formatDate(article.publishedAt),
       summary: truncate(article.summary || ''),
-      readTime: article.readTime || 'Essay',
+      readTime: article.readTime || 'Article',
+      image,
       pillar,
       subtopic
     };
@@ -200,12 +203,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   const authorEssayCount = document.getElementById('authorEssayCount');
   if (authorEssayCount) authorEssayCount.textContent = String(articles.length);
   const browseAllBtn = document.getElementById('browseAllBtn');
-  if (browseAllBtn) browseAllBtn.textContent = `Browse All ${articles.length} Essays by Topic`;
+  if (browseAllBtn) browseAllBtn.textContent = `Browse All ${articles.length} Articles by Topic`;
 
   document.querySelectorAll('[data-pillar-count]').forEach((el) => {
     const p = el.dataset.pillarCount;
     const count = pillarCounts[p] || 0;
-    el.textContent = `${count} essay${count === 1 ? '' : 's'}`;
+    el.textContent = `${count} article${count === 1 ? '' : 's'}`;
   });
 
   document.querySelectorAll('[data-pillar-chips]').forEach((container) => {
@@ -284,19 +287,21 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const renderArticleCard = (article) => {
     const pillarClass = `pillar-${article.pillar.toLowerCase()}`;
+    const hasThumb = Boolean(article.image);
     const metaParts = [article.formattedDate, article.readTime].filter(Boolean).join(' · ');
     return `
       <a class="article-card ${escapeHtml(pillarClass)}" href="${escapeHtml(article.url)}" target="_blank" rel="noopener noreferrer">
-        <div class="article-cover" aria-hidden="true">
+        <div class="article-cover${hasThumb ? ' has-thumb' : ''}">
+          ${hasThumb ? `<img class="article-thumb" src="${escapeHtml(article.image)}" alt="${escapeHtml(article.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="const p=this.parentElement;this.remove();if(p)p.classList.remove('has-thumb');" />` : ''}
           <div class="article-cover-top">
             <span class="article-cover-pillar">${escapeHtml(article.pillar)}</span>
             <span class="article-cover-subtopic">${escapeHtml(article.subtopic)}</span>
           </div>
-          <span class="article-cover-rule"></span>
-          <span class="article-cover-title">${escapeHtml(truncate(article.title, 62))}</span>
+          <span class="article-cover-rule" aria-hidden="true"></span>
+          <span class="article-cover-title" aria-hidden="true">${escapeHtml(truncate(article.title, 62))}</span>
         </div>
         <div class="article-body">
-          <span class="article-meta">${escapeHtml(metaParts || 'Medium essay')}</span>
+          <span class="article-meta">${escapeHtml(metaParts || 'Medium article')}</span>
           <h3>${escapeHtml(article.title)}</h3>
           ${article.summary ? `<p class="article-excerpt">${escapeHtml(article.summary)}</p>` : ''}
           <span class="article-link">Read on Medium →</span>
@@ -338,7 +343,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       distBar.innerHTML = PILLAR_ORDER.map((p) => {
         const pct = ((pillarCounts[p] || 0) / articles.length) * 100;
         if (!pct) return '';
-        return `<button type="button" class="dist-seg dist-${p.toLowerCase()}" data-dist-pillar="${p}" style="width:${pct.toFixed(2)}%" title="${p}: ${pillarCounts[p]} essays (${Math.round(pct)}%)"></button>`;
+        return `<button type="button" class="dist-seg dist-${p.toLowerCase()}" data-dist-pillar="${p}" style="width:${pct.toFixed(2)}%" title="${p}: ${pillarCounts[p]} articles (${Math.round(pct)}%)"></button>`;
       }).join('');
 
       distLegend.innerHTML = PILLAR_ORDER.map((p) => {
@@ -415,7 +420,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (articleCount) articleCount.textContent = `(${filtered.length})`;
 
       if (!filtered.length) {
-        archiveContainer.innerHTML = '<p class="empty-message">No essays matched your filter. Try selecting “All” or clearing the search.</p>';
+        archiveContainer.innerHTML = '<p class="empty-message">No articles matched your filter. Try selecting “All” or clearing the search.</p>';
         return;
       }
 
@@ -446,7 +451,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <span class="topic-pillar-dot dist-${escapeHtml(g.pillar.toLowerCase())}"></span>
                 <span class="topic-pillar-label">${escapeHtml(g.pillar)}</span>
                 <h2>${escapeHtml(g.subtopic)}</h2>
-                <span class="topic-count">${g.items.length} essay${g.items.length === 1 ? '' : 's'}</span>
+                <span class="topic-count">${g.items.length} article${g.items.length === 1 ? '' : 's'}</span>
               </div>
               <div class="article-grid">
                 ${g.items.map(renderArticleCard).join('')}

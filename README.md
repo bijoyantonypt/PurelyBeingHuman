@@ -1,6 +1,6 @@
 # PurelyBeingHuman
 
-Static author website for **Tomy G Poovattil** — practical philosophy, six published books, upcoming titles, and essays synced from [Purely Being Human on Medium](https://medium.com/purely-being-human).
+Static author website for **Tomy G Poovattil** — practical philosophy, six published books, upcoming titles, and articles synced from [Purely Being Human on Medium](https://medium.com/purely-being-human).
 
 **Live site:** [bijoyantonypt.github.io/PurelyBeingHuman](https://bijoyantonypt.github.io/PurelyBeingHuman/)
 
@@ -9,10 +9,10 @@ Static author website for **Tomy G Poovattil** — practical philosophy, six pub
 ```text
 PurelyBeingHuman/
 ├── index.html                        # Main landing page
-├── articles.html                     # Searchable, pillar-filtered essay archive
+├── articles.html                     # Searchable, pillar-filtered article archive
 ├── styles.css                        # Brand design tokens, light/dark themes, responsive layout
 ├── script.js                         # Safe rendering, Title Case cleanup, filters, theme toggle
-├── site-data.js                      # Brand config, 6 published + 4 upcoming books, fallback essays
+├── site-data.js                      # Brand config, 6 published + 4 upcoming books, fallback articles
 ├── medium-feed.json                  # Daily archived Medium RSS feed
 ├── Book_Images/                      # Optimized WebP book covers, brand mark, photo
 ├── favicon.svg / favicon-32.png      # Site icons
@@ -40,7 +40,7 @@ Open `http://localhost:3000`.
 node scripts/update-medium-feed.mjs
 ```
 
-The script merges new RSS posts into `medium-feed.json` by canonical URL so older evergreen essays stay archived beyond Medium's 10-item RSS limit.
+The script merges new RSS posts into `medium-feed.json` by canonical URL so older evergreen articles stay archived beyond Medium's 10-item RSS limit.
 
 ## Run Website Audit
 

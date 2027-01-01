@@ -137,7 +137,7 @@ window.siteData = {
         'A critical exploration of how corporate power is reshaping privacy, personal freedom and the fundamental dignity of the individual.'
     }
   ],
-  // Verified real essays used only if medium-feed.json cannot be fetched
+  // Verified real articles used only if medium-feed.json cannot be fetched
   mediumArticles: [
     {
       title: 'Life Exists Only in This Moment',

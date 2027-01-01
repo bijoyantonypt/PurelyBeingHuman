@@ -22,6 +22,7 @@ const CATEGORY_RULES = [
   ['institutions stop listening', 'Responsibility', 'Democracy & Civic Courage'],
   ['citizens rise', 'Responsibility', 'Democracy & Civic Courage'],
   ['courage to speak up', 'Responsibility', 'Democracy & Civic Courage'],
+  ['democracy under pressure', 'Responsibility', 'Democracy & Civic Courage'],
   ['neutralit', 'Responsibility', 'Democracy & Civic Courage'],
   ['demonetisation', 'Responsibility', 'Policy & Public Conscience'],
   ['ethanol blending', 'Responsibility', 'Policy & Public Conscience'],
@@ -127,6 +128,17 @@ function estimateReadTime(htmlContent) {
   return `${Math.max(1, Math.round(words / 220))} min read`;
 }
 
+function extractFirstImage(htmlContent) {
+  const matches = String(htmlContent || '').matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi);
+  for (const [, rawSrc] of matches) {
+    const src = decodeXmlEntities(rawSrc).trim();
+    if (/^https?:\/\//i.test(src) && !/\/_\/stat\?/i.test(src)) {
+      return src;
+    }
+  }
+  return '';
+}
+
 function loadExistingArticles() {
   if (!fs.existsSync(outputPath)) return [];
   try {
@@ -143,6 +155,7 @@ function loadExistingArticles() {
           summary: a.summary || '',
           pillar: a.pillar || fallbackCat.pillar,
           subtopic: a.subtopic || fallbackCat.subtopic,
+          ...(a.image ? { image: a.image } : {}),
           ...(a.readTime ? { readTime: a.readTime } : {}),
         };
       });
@@ -176,6 +189,7 @@ async function fetchLatestArticles() {
       const firstParagraph = content.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1] || '';
       const title = normalizeText(extractRssTag(item, 'title'));
       const summary = normalizeText(firstParagraph || content);
+      const image = extractFirstImage(content);
       const readTime = estimateReadTime(content);
       const { pillar, subtopic } = classifyEssay(title, summary);
 
@@ -186,6 +200,7 @@ async function fetchLatestArticles() {
         summary,
         pillar,
         subtopic,
+        ...(image ? { image } : {}),
         ...(readTime ? { readTime } : {}),
       };
     })
@@ -209,9 +224,11 @@ try {
     merged.set(article.url, {
       ...prev,
       ...article,
-      // Preserve curated pillar/subtopic on already archived essays
+      // Preserve curated pillar/subtopic and archived image URLs on already archived articles
       pillar: prev.pillar || article.pillar,
       subtopic: prev.subtopic || article.subtopic,
+      ...((article.image || prev.image) ? { image: article.image || prev.image } : {}),
+      ...((article.readTime || prev.readTime) ? { readTime: article.readTime || prev.readTime } : {}),
     });
   }
 
