@@ -18,8 +18,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   };
 
+  const PILLAR_ORDER = ['Reflection', 'Empathy', 'Responsibility', 'Dignity'];
   const SMALL_WORDS = new Set(['a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'in', 'nor', 'of', 'on', 'or', 'so', 'the', 'to', 'up', 'vs', 'yet']);
-  const ACRONYMS = new Set(['AI', 'UK', 'US', 'USA', 'INDIA', 'PDF', 'QR']);
+  const ACRONYMS = new Set(['AI', 'UK', 'US', 'USA', 'INDIA', 'PDF', 'QR', 'ECI']);
 
   const normalizeHeadline = (rawTitle) => {
     const title = String(rawTitle || '').trim();
@@ -48,19 +49,21 @@ document.addEventListener('DOMContentLoaded', async () => {
       .join('');
   };
 
-  const classifyPillar = (article) => {
-    if (article.pillar) return article.pillar;
+  const classifyArticle = (article) => {
+    if (article.pillar && article.subtopic) {
+      return { pillar: article.pillar, subtopic: article.subtopic };
+    }
     const text = `${article.title || ''} ${article.summary || ''}`.toLowerCase();
-    if (/\b(admin|administration|power|war|caracas|havana|adivasis?|vote|justice|neutral|neutrality|accountability|leadership|caste|political|democracy|citizens?)\b/.test(text)) {
-      return 'Responsibility';
+    if (/\b(admin|administration|war|caracas|havana|adivasis?|vote|justice|neutral|neutrality|accountability|leadership|caste|political|democracy|citizens?|elections?|delimitation|institutions?)\b/.test(text)) {
+      return { pillar: 'Responsibility', subtopic: 'Democracy & Civic Courage' };
     }
-    if (/\b(hatred|dignity|privacy|corporate|poor|worker|rights|social media|youtube|dopamine|algorithm|addict|manipulation)\b/.test(text)) {
-      return 'Dignity';
+    if (/\b(hatred|dignity|privacy|corporate|poor|worker|rights|social media|youtube|dopamine|algorithm|addict|fairness)\b/.test(text)) {
+      return { pillar: 'Dignity', subtopic: 'Human Rights & Equality' };
     }
-    if (/\b(empathy|kindness|love|christmas|knock|compassion|parking|bridges?|forgive|friendship|care)\b/.test(text)) {
-      return 'Empathy';
+    if (/\b(empathy|kindness|christmas|knock|compassion|parking|bridges?|forgive|sons|children)\b/.test(text)) {
+      return { pillar: 'Empathy', subtopic: 'Compassion in Action' };
     }
-    return 'Reflection';
+    return { pillar: 'Reflection', subtopic: 'Self-Awareness & Habits' };
   };
 
   const formatDate = (iso) => {
@@ -74,7 +77,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   };
 
-  const truncate = (text, max = 135) => {
+  const truncate = (text, max = 128) => {
     const clean = String(text || '').replace(/\s+/g, ' ').trim();
     if (clean.length <= max) return clean;
     return `${clean.slice(0, max).replace(/\s+\S*$/, '')}…`;
@@ -111,7 +114,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
-  // Gentle scroll reveal that never strands sections invisible
+  // Gentle scroll reveal that never hides jumped-to sections
   const sections = Array.from(document.querySelectorAll('.section-block, .closing-panel'));
   const revealAll = () => sections.forEach((s) => s.classList.add('is-visible'));
 
@@ -123,7 +126,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.04, rootMargin: '0px 0px -10px 0px' });
+    }, { threshold: 0.03, rootMargin: '0px 0px -10px 0px' });
 
     sections.forEach((section, index) => {
       if (index < 2) {
@@ -157,31 +160,75 @@ document.addEventListener('DOMContentLoaded', async () => {
     ? feedData.articles
     : (fallbackData.mediumArticles || []);
 
-  const data = {
-    ...fallbackData,
-    mediumArticles: rawArticles.map((article) => {
-      const displayTitle = normalizeHeadline(article.title);
-      const pillar = classifyPillar({ ...article, title: displayTitle });
-      return {
-        title: displayTitle,
-        url: safeUrl(article.url),
-        publishedAt: article.publishedAt || '',
-        formattedDate: formatDate(article.publishedAt),
-        summary: truncate(article.summary || ''),
-        readTime: article.readTime || 'Essay',
-        pillar
-      };
-    })
-  };
+  const articles = rawArticles.map((article) => {
+    const displayTitle = normalizeHeadline(article.title);
+    const { pillar, subtopic } = classifyArticle({ ...article, title: displayTitle });
+    return {
+      title: displayTitle,
+      url: safeUrl(article.url),
+      publishedAt: article.publishedAt || '',
+      formattedDate: formatDate(article.publishedAt),
+      summary: truncate(article.summary || ''),
+      readTime: article.readTime || 'Essay',
+      pillar,
+      subtopic
+    };
+  });
+
+  // Compute pillar & sub-topic counts
+  const pillarCounts = {};
+  const subtopicsByPillar = {};
+  const allSubtopics = new Set();
+
+  for (const p of PILLAR_ORDER) {
+    pillarCounts[p] = 0;
+    subtopicsByPillar[p] = new Map();
+  }
+
+  for (const a of articles) {
+    const p = PILLAR_ORDER.includes(a.pillar) ? a.pillar : 'Reflection';
+    pillarCounts[p] += 1;
+    allSubtopics.add(a.subtopic);
+    subtopicsByPillar[p].set(a.subtopic, (subtopicsByPillar[p].get(a.subtopic) || 0) + 1);
+  }
+
+  // Update live homepage counters & pillar sub-topic chips
+  const heroEssayCount = document.getElementById('heroEssayCount');
+  if (heroEssayCount) heroEssayCount.textContent = String(articles.length);
+  const heroSubtopicCount = document.getElementById('heroSubtopicCount');
+  if (heroSubtopicCount) heroSubtopicCount.textContent = String(allSubtopics.size);
+  const authorEssayCount = document.getElementById('authorEssayCount');
+  if (authorEssayCount) authorEssayCount.textContent = String(articles.length);
+  const browseAllBtn = document.getElementById('browseAllBtn');
+  if (browseAllBtn) browseAllBtn.textContent = `Browse All ${articles.length} Essays by Topic`;
+
+  document.querySelectorAll('[data-pillar-count]').forEach((el) => {
+    const p = el.dataset.pillarCount;
+    const count = pillarCounts[p] || 0;
+    el.textContent = `${count} essay${count === 1 ? '' : 's'}`;
+  });
+
+  document.querySelectorAll('[data-pillar-chips]').forEach((container) => {
+    const p = container.dataset.pillarChips;
+    const map = subtopicsByPillar[p];
+    if (!map) return;
+    container.innerHTML = Array.from(map.entries())
+      .sort((a, b) => b[1] - a[1])
+      .map(([sub, cnt]) => {
+        const href = `articles.html?pillar=${encodeURIComponent(p)}&subtopic=${encodeURIComponent(sub)}`;
+        return `<a class="vp-chip" href="${escapeHtml(href)}">${escapeHtml(sub)} <span>${cnt}</span></a>`;
+      })
+      .join('');
+  });
 
   const bookAnchor = (title) =>
     `book-${String(title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 
   const renderBooks = () => {
     const bookGrid = document.getElementById('bookGrid');
-    if (!bookGrid || !data.books) return;
+    if (!bookGrid || !fallbackData.books) return;
 
-    bookGrid.innerHTML = data.books
+    bookGrid.innerHTML = fallbackData.books
       .map(
         (book) => `
           <article id="${escapeHtml(bookAnchor(book.title))}" class="book-card accent-${escapeHtml(book.accent || 'default')}">
@@ -217,9 +264,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const renderUpcomingBooks = () => {
     const upcomingGrid = document.getElementById('upcomingGrid');
-    if (!upcomingGrid || !data.upcomingBooks) return;
+    if (!upcomingGrid || !fallbackData.upcomingBooks) return;
 
-    upcomingGrid.innerHTML = data.upcomingBooks
+    upcomingGrid.innerHTML = fallbackData.upcomingBooks
       .map(
         (book) => `
           <article id="${escapeHtml(bookAnchor(book.title))}" class="upcoming-card">
@@ -235,16 +282,18 @@ document.addEventListener('DOMContentLoaded', async () => {
       .join('');
   };
 
-  // Editorial typographic cover card (immune to Medium CDN 403 hotlink blocks)
   const renderArticleCard = (article) => {
     const pillarClass = `pillar-${article.pillar.toLowerCase()}`;
     const metaParts = [article.formattedDate, article.readTime].filter(Boolean).join(' · ');
     return `
       <a class="article-card ${escapeHtml(pillarClass)}" href="${escapeHtml(article.url)}" target="_blank" rel="noopener noreferrer">
         <div class="article-cover" aria-hidden="true">
-          <span class="article-cover-pillar">${escapeHtml(article.pillar)}</span>
+          <div class="article-cover-top">
+            <span class="article-cover-pillar">${escapeHtml(article.pillar)}</span>
+            <span class="article-cover-subtopic">${escapeHtml(article.subtopic)}</span>
+          </div>
           <span class="article-cover-rule"></span>
-          <span class="article-cover-title">${escapeHtml(truncate(article.title, 64))}</span>
+          <span class="article-cover-title">${escapeHtml(truncate(article.title, 62))}</span>
         </div>
         <div class="article-body">
           <span class="article-meta">${escapeHtml(metaParts || 'Medium essay')}</span>
@@ -256,59 +305,171 @@ document.addEventListener('DOMContentLoaded', async () => {
     `;
   };
 
-  const renderArticles = () => {
+  const renderHomepageArticles = () => {
     const articleGrid = document.getElementById('articleGrid');
-    if (articleGrid) {
-      // Show 6 curated latest essays on homepage for a balanced 3×2 grid
-      const featured = data.mediumArticles.slice(0, 6);
-      articleGrid.innerHTML = featured.length
-        ? featured.map(renderArticleCard).join('')
-        : '<p class="empty-message">No articles available right now. Visit <a href="https://medium.com/purely-being-human" target="_blank" rel="noopener noreferrer">Medium</a> directly.</p>';
-    }
+    if (!articleGrid) return;
+    const featured = articles.slice(0, 6);
+    articleGrid.innerHTML = featured.length
+      ? featured.map(renderArticleCard).join('')
+      : '<p class="empty-message">No articles available right now.</p>';
+  };
 
+  const renderArchive = () => {
     const archiveContainer = document.getElementById('archiveArticles');
     if (!archiveContainer) return;
 
     const articleCount = document.getElementById('articleCount');
     const searchInput = document.getElementById('articleSearch');
     const filterButtons = Array.from(document.querySelectorAll('.filter-pill'));
+    const viewButtons = Array.from(document.querySelectorAll('.view-btn'));
+    const subtopicBar = document.getElementById('subtopicFilters');
+    const distBar = document.getElementById('distributionBar');
+    const distLegend = document.getElementById('distributionLegend');
 
     const params = new URLSearchParams(window.location.search);
     let activePillar = params.get('pillar') || 'All';
-    if (!['All', 'Reflection', 'Empathy', 'Responsibility', 'Dignity'].includes(activePillar)) {
-      activePillar = 'All';
-    }
+    if (!['All', ...PILLAR_ORDER].includes(activePillar)) activePillar = 'All';
+    let activeSubtopic = params.get('subtopic') || 'All';
+    let viewMode = 'grouped';
     let query = '';
 
-    const syncActiveButton = () => {
+    // Render visual Pillar Distribution Infographic Bar
+    if (distBar && distLegend && articles.length > 0) {
+      distBar.innerHTML = PILLAR_ORDER.map((p) => {
+        const pct = ((pillarCounts[p] || 0) / articles.length) * 100;
+        if (!pct) return '';
+        return `<button type="button" class="dist-seg dist-${p.toLowerCase()}" data-dist-pillar="${p}" style="width:${pct.toFixed(2)}%" title="${p}: ${pillarCounts[p]} essays (${Math.round(pct)}%)"></button>`;
+      }).join('');
+
+      distLegend.innerHTML = PILLAR_ORDER.map((p) => {
+        const cnt = pillarCounts[p] || 0;
+        const pct = Math.round((cnt / articles.length) * 100);
+        return `<button type="button" class="dist-legend-item" data-dist-pillar="${p}">
+          <span class="dist-dot dist-${p.toLowerCase()}"></span>
+          <strong>${p}</strong>
+          <span>${cnt} (${pct}%)</span>
+        </button>`;
+      }).join('');
+
+      document.querySelectorAll('[data-dist-pillar]').forEach((el) => {
+        el.addEventListener('click', () => {
+          activePillar = el.dataset.distPillar || 'All';
+          activeSubtopic = 'All';
+          syncControls();
+          drawArchive();
+        });
+      });
+    }
+
+    const renderSubtopicChips = () => {
+      if (!subtopicBar) return;
+      const counts = new Map();
+      const scope = activePillar === 'All' ? articles : articles.filter((a) => a.pillar === activePillar);
+      for (const a of scope) {
+        counts.set(a.subtopic, (counts.get(a.subtopic) || 0) + 1);
+      }
+      if (activeSubtopic !== 'All' && !counts.has(activeSubtopic)) {
+        activeSubtopic = 'All';
+      }
+      const chips = [
+        `<button type="button" class="subtopic-chip${activeSubtopic === 'All' ? ' is-active' : ''}" data-subtopic="All">All sub-topics (${scope.length})</button>`
+      ];
+      for (const [sub, cnt] of Array.from(counts.entries()).sort((a, b) => b[1] - a[1])) {
+        chips.push(
+          `<button type="button" class="subtopic-chip${activeSubtopic === sub ? ' is-active' : ''}" data-subtopic="${escapeHtml(sub)}">${escapeHtml(sub)} (${cnt})</button>`
+        );
+      }
+      subtopicBar.innerHTML = chips.join('');
+      subtopicBar.querySelectorAll('.subtopic-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeSubtopic = chip.dataset.subtopic || 'All';
+          renderSubtopicChips();
+          drawArchive();
+        });
+      });
+    };
+
+    const syncControls = () => {
       filterButtons.forEach((btn) => {
         const isActive = btn.dataset.pillar === activePillar;
         btn.classList.toggle('is-active', isActive);
         btn.setAttribute('aria-pressed', String(isActive));
       });
+      viewButtons.forEach((btn) => {
+        const isActive = btn.dataset.view === viewMode;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+      renderSubtopicChips();
     };
 
     const drawArchive = () => {
       const q = query.trim().toLowerCase();
-      const filtered = data.mediumArticles.filter((article) => {
-        const matchPillar = activePillar === 'All' || article.pillar === activePillar;
-        const matchQuery = !q || `${article.title} ${article.summary} ${article.pillar}`.toLowerCase().includes(q);
-        return matchPillar && matchQuery;
+      const filtered = articles.filter((a) => {
+        const matchPillar = activePillar === 'All' || a.pillar === activePillar;
+        const matchSub = activeSubtopic === 'All' || a.subtopic === activeSubtopic;
+        const matchQuery = !q || `${a.title} ${a.summary} ${a.pillar} ${a.subtopic}`.toLowerCase().includes(q);
+        return matchPillar && matchSub && matchQuery;
       });
 
-      if (articleCount) {
-        articleCount.textContent = `(${filtered.length})`;
+      if (articleCount) articleCount.textContent = `(${filtered.length})`;
+
+      if (!filtered.length) {
+        archiveContainer.innerHTML = '<p class="empty-message">No essays matched your filter. Try selecting “All” or clearing the search.</p>';
+        return;
       }
 
-      archiveContainer.innerHTML = filtered.length
-        ? filtered.map(renderArticleCard).join('')
-        : '<p class="empty-message">No essays matched your filter. Try another pillar or clear the search.</p>';
+      if (viewMode === 'newest') {
+        archiveContainer.innerHTML = `<div class="article-grid">${filtered.map(renderArticleCard).join('')}</div>`;
+        return;
+      }
+
+      // Group visually by Pillar -> Sub-topic
+      const groups = new Map();
+      for (const a of filtered) {
+        const key = `${a.pillar}|||${a.subtopic}`;
+        if (!groups.has(key)) groups.set(key, { pillar: a.pillar, subtopic: a.subtopic, items: [] });
+        groups.get(key).items.push(a);
+      }
+
+      const sortedGroups = Array.from(groups.values()).sort((a, b) => {
+        const pDiff = PILLAR_ORDER.indexOf(a.pillar) - PILLAR_ORDER.indexOf(b.pillar);
+        if (pDiff !== 0) return pDiff;
+        return b.items.length - a.items.length;
+      });
+
+      archiveContainer.innerHTML = sortedGroups
+        .map(
+          (g) => `
+            <section class="topic-group" aria-label="${escapeHtml(g.subtopic)}">
+              <div class="topic-group-header">
+                <span class="topic-pillar-dot dist-${escapeHtml(g.pillar.toLowerCase())}"></span>
+                <span class="topic-pillar-label">${escapeHtml(g.pillar)}</span>
+                <h2>${escapeHtml(g.subtopic)}</h2>
+                <span class="topic-count">${g.items.length} essay${g.items.length === 1 ? '' : 's'}</span>
+              </div>
+              <div class="article-grid">
+                ${g.items.map(renderArticleCard).join('')}
+              </div>
+            </section>
+          `
+        )
+        .join('');
     };
 
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         activePillar = btn.dataset.pillar || 'All';
-        syncActiveButton();
+        activeSubtopic = 'All';
+        syncControls();
+        drawArchive();
+      });
+    });
+
+    viewButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        viewMode = btn.dataset.view || 'grouped';
+        syncControls();
         drawArchive();
       });
     });
@@ -320,23 +481,23 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
     }
 
-    syncActiveButton();
+    syncControls();
     drawArchive();
   };
 
-  // Optional live newsletter URL injection from site-data.js
-  if (data.brand?.newsletterUrl) {
+  // Optional live newsletter URL injection
+  if (fallbackData.brand?.newsletterUrl) {
     const actions = document.getElementById('newsletterActions');
     if (actions) {
       const primary = actions.querySelector('.primary-button');
       if (primary) {
-        primary.href = safeUrl(data.brand.newsletterUrl);
+        primary.href = safeUrl(fallbackData.brand.newsletterUrl);
         primary.textContent = 'Join The Sunday Pause';
       }
     }
   }
 
-  // Smooth anchor scrolling (ensuring target section is revealed immediately)
+  // Smooth anchor scrolling
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener('click', (event) => {
       const href = link.getAttribute('href');
@@ -352,5 +513,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   renderBooks();
   renderUpcomingBooks();
-  renderArticles();
+  renderHomepageArticles();
+  renderArchive();
 });

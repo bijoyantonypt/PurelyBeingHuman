@@ -1308,3 +1308,696 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   Visual Infographics, Purpose Gallery, Concentric Pillars & Sub-Topic Archive
+   ========================================================================== */
+
+/* Hero Stats Bar */
+.library-stats {
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.stat-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  transition: transform 0.18s ease, border-color 0.2s ease;
+}
+
+.stat-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.stat-chip strong {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.stat-chip span {
+  margin-top: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+/* Purpose 4-Step Visual Flow Infographic */
+.pause-infographic {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.flow-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 22px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: var(--card-shadow);
+  height: 100%;
+}
+
+.flow-step-accent {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.flow-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface-soft);
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.flow-step-accent .flow-icon-wrap {
+  background: var(--accent);
+  color: #fff;
+}
+
+.flow-icon-wrap svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.flow-num {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.flow-step h3 {
+  margin-top: 4px;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+.flow-step p {
+  margin-top: 6px;
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.flow-arrow {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  opacity: 0.7;
+}
+
+/* Purpose Dual Editorial Visual Gallery */
+.purpose-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.editorial-figure {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: var(--card-shadow);
+}
+
+.editorial-figure img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.editorial-figure figcaption {
+  display: grid;
+  gap: 3px;
+  padding: 15px 18px 17px;
+}
+
+.editorial-figure figcaption strong {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+.editorial-figure figcaption span {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+/* Visual Four Pillars Ecosystem + Cards */
+.pillars-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.ecosystem-card {
+  padding: 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: var(--card-shadow);
+  text-align: center;
+}
+
+.ecosystem-svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+
+.eco-ring {
+  fill: none;
+  stroke: var(--accent);
+}
+
+.eco-ring-4 { fill: rgba(45, 77, 76, 0.08); stroke-opacity: 0.45; stroke-width: 1.5; }
+.eco-ring-3 { fill: rgba(107, 91, 52, 0.11); stroke-opacity: 0.55; stroke-width: 1.5; }
+.eco-ring-2 { fill: rgba(143, 79, 66, 0.14); stroke-opacity: 0.65; stroke-width: 1.5; }
+.eco-ring-1 { fill: var(--accent); stroke: none; }
+
+:root[data-theme="dark"] .eco-ring-4 { fill: rgba(26, 51, 56, 0.55); }
+:root[data-theme="dark"] .eco-ring-3 { fill: rgba(54, 46, 35, 0.62); }
+:root[data-theme="dark"] .eco-ring-2 { fill: rgba(67, 40, 41, 0.7); }
+
+.eco-label-outer,
+.eco-label-mid,
+.eco-label-inner {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  fill: var(--primary-dark);
+}
+
+.eco-label-core {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  fill: #fff;
+}
+
+.eco-label-core-sub {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  fill: rgba(255, 255, 255, 0.88);
+}
+
+.eco-node {
+  fill: var(--accent);
+}
+
+.ecosystem-caption {
+  margin-top: 14px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.ecosystem-caption strong {
+  color: var(--primary-dark);
+}
+
+.pillar-visual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.vp-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: var(--card-shadow);
+}
+
+.vp-reflection { border-top-color: #3a4f66; }
+.vp-empathy { border-top-color: #8f4f42; }
+.vp-responsibility { border-top-color: #8a733b; }
+.vp-dignity { border-top-color: #2d6260; }
+
+.vp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.vp-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--primary-dark);
+  display: grid;
+  place-items: center;
+}
+
+.vp-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vp-count {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.vp-card h3 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+.vp-line {
+  margin-top: 4px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.vp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.vp-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--primary-dark);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.vp-chip span {
+  opacity: 0.65;
+  margin-left: 2px;
+}
+
+.vp-chip:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.vp-books {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.vp-books a {
+  font-weight: 700;
+  color: var(--primary-dark);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 2px;
+}
+
+.vp-books a:hover {
+  color: var(--accent);
+}
+
+/* Ripple Effect Banner + 6 Principle Tiles */
+.ripple-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 20px;
+}
+
+.ripple-banner img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.ripple-banner-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 4vw, 48px);
+  background: linear-gradient(90deg, rgba(11, 21, 40, 0.86) 0%, rgba(11, 21, 40, 0.45) 60%, rgba(11, 21, 40, 0.16) 100%);
+  color: #f8f7f3;
+}
+
+.ripple-banner-overlay .eyebrow {
+  color: #e5a181;
+}
+
+.ripple-banner-overlay h2 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+  font-weight: 600;
+  max-width: 560px;
+  line-height: 1.12;
+  color: #f8f7f3;
+}
+
+.ripple-banner-overlay p:last-child {
+  margin-top: 10px;
+  color: rgba(248, 247, 243, 0.86);
+  max-width: 480px;
+  font-size: 0.98rem;
+}
+
+.principle-visual-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.principle-tile {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--card-shadow);
+}
+
+.pr-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.principle-tile h3 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+.principle-tile p {
+  margin-top: 4px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+/* Article Cover Top Row with Sub-topic */
+.article-cover-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.article-cover-subtopic {
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(248, 247, 243, 0.16);
+  color: #f8f7f3;
+}
+
+/* Archive Pillar Distribution Infographic Bar */
+.distribution-card {
+  padding: 18px 20px;
+  margin-bottom: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: var(--card-shadow);
+}
+
+.distribution-bar {
+  display: flex;
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  gap: 2px;
+  background: var(--surface-soft);
+}
+
+.dist-seg {
+  border: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.dist-seg:hover {
+  opacity: 0.82;
+}
+
+.dist-reflection { background: #3a4f66; }
+.dist-empathy { background: #8f4f42; }
+.dist-responsibility { background: #8a733b; }
+.dist-dignity { background: #2d6260; }
+
+.distribution-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-top: 12px;
+}
+
+.dist-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.dist-legend-item strong {
+  color: var(--primary-dark);
+}
+
+.dist-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: 0 0 10px;
+}
+
+/* Archive View Toggle + Sub-topic Filter Chips */
+.archive-right-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.view-toggle {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.view-btn {
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.view-btn.is-active {
+  background: var(--primary-button-bg);
+  color: var(--primary-button-text);
+}
+
+.subtopic-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 30px;
+}
+
+.subtopic-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.subtopic-chip:hover,
+.subtopic-chip.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+/* Grouped Topic Sections in Archive */
+.topic-group {
+  margin-bottom: 42px;
+}
+
+.topic-group-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.topic-pillar-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.topic-pillar-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.topic-group-header h2 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+.topic-count {
+  margin-left: auto;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.archive-footnote {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.archive-footnote a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Responsive Breakpoints for New Visual Sections */
+@media (max-width: 960px) {
+  .pillars-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pause-infographic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flow-arrow {
+    display: none;
+  }
+
+  .principle-visual-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .library-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pause-infographic,
+  .purpose-gallery,
+  .pillar-visual-grid,
+  .principle-visual-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ripple-banner img {
+    height: 260px;
+  }
+
+  .ripple-banner-overlay {
+    background: linear-gradient(180deg, rgba(11, 21, 40, 0.78) 0%, rgba(11, 21, 40, 0.62) 100%);
+  }
+
+  .archive-right-controls {
+    width: 100%;
+  }
+
+  .topic-count {
+    margin-left: 0;
+  }
+}
