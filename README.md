@@ -1,139 +1,55 @@
 # PurelyBeingHuman
 
-This project is now a static website designed to be hosted directly on GitHub Pages.
+Static author website for **Tomy G Poovattil** — practical philosophy, six published books, upcoming titles, and essays synced from [Purely Being Human on Medium](https://medium.com/purely-being-human).
 
-## What changed
+**Live site:** [bijoyantonypt.github.io/PurelyBeingHuman](https://bijoyantonypt.github.io/PurelyBeingHuman/)
 
-- Converted the app from a Next.js project into a static HTML/CSS/JS landing page.
-- Kept the original brand content and bookstore layout.
-- Removed the requirement for a Node build step for deployment.
-- Added static hosting instructions for GitHub Pages.
-
-## Project structure
+## Project Structure
 
 ```text
 PurelyBeingHuman/
-├── index.html
-├── styles.css
-├── script.js
-├── .nojekyll
-├── package.json
-├── README.md
-├── app/                # legacy Next.js files, no longer used by the static site
-├── components/         # legacy component files, no longer used by the static site
-├── netlify.toml        # left for compatibility; not required for GitHub Pages
-├── .gitignore
-└── ...
+├── index.html                        # Main landing page
+├── articles.html                     # Searchable, pillar-filtered essay archive
+├── styles.css                        # Brand design tokens, light/dark themes, responsive layout
+├── script.js                         # Safe rendering, Title Case cleanup, filters, theme toggle
+├── site-data.js                      # Brand config, 6 published + 4 upcoming books, fallback essays
+├── medium-feed.json                  # Daily archived Medium RSS feed
+├── Book_Images/                      # Optimized WebP book covers, brand mark, photo
+├── favicon.svg / favicon-32.png      # Site icons
+├── og-image.png                      # 1200×630 Open Graph share image
+├── sitemap.xml / robots.txt          # Search engine discovery
+├── scripts/update-medium-feed.mjs    # Zero-dependency Medium RSS archiver
+├── .github/workflows/
+│   ├── medium-feed.yml               # Runs daily at 6:00 AM IST (00:30 UTC)
+│   └── pages.yml                     # Stages only public static assets into _site/ & deploys
+├── AGENTS.md                         # Always-on brand & technical rules for Antigravity agents
+└── .agents/skills/                   # Reusable agent skills (repurpose, audit, book launch)
 ```
 
-## Run locally
+## Run Locally
 
 ```bash
-npm install
-npm run dev
+npm start
 ```
 
-Then open http://localhost:3000.
+Open `http://localhost:3000`.
 
-## Deploy to GitHub Pages
-
-1. Push this repository to GitHub.
-2. In GitHub, open the repository settings.
-3. Go to Pages.
-4. Select the branch to publish (for example `main`).
-5. Set the folder to `/root` and save.
-6. GitHub will publish the site at:
-
-```text
-https://<your-username>.github.io/PurelyBeingHuman/
-```
-
-## Notes
-
-- GitHub Pages serves the root folder directly, so the site works without a build output folder.
-- The project includes a `.nojekyll` file to avoid Jekyll processing on GitHub Pages.
-- If you want a custom domain later, add it through GitHub Pages settings and create a CNAME record in your DNS.
-
-  // ... more books
-];
-```
-
-### Blog Posts
-Create `.mdx` files in `posts/` directory:
-```mdx
----
-title: "Post Title"
-date: "2024-01-01"
-author: "Author Name"
-description: "Short description"
----
-
-# Your content here
-
-Your markdown and JSX content...
-```
-
-## ♿ Accessibility
-
-- ✓ Semantic HTML5 elements
-- ✓ ARIA labels for interactive elements
-- ✓ Skip-to-content link on every page
-- ✓ Keyboard navigation support
-- ✓ Color contrast compliance (WCAG AA)
-- ✓ Alt text for all images
-- ✓ Focus visible outlines
-
-## 📊 Performance
-
-Optimized for Core Web Vitals:
-- **LCP (Largest Contentful Paint)**: < 2.5s
-- **FID (First Input Delay)**: < 100ms
-- **CLS (Cumulative Layout Shift)**: < 0.1
-
-Optimization techniques:
-- Image optimization (next/image, WebP)
-- Code splitting and lazy loading
-- Static site generation
-- CDN caching (Netlify)
-- Minification and compression
-
-## 🧪 Testing
+## Refresh Medium Feed Manually
 
 ```bash
-# Run linting
-npm run lint
-
-# Test build
-npm run build
-
-# Test export
-npm run export
+node scripts/update-medium-feed.mjs
 ```
 
-## 📄 License
+The script merges new RSS posts into `medium-feed.json` by canonical URL so older evergreen essays stay archived beyond Medium's 10-item RSS limit.
 
-Free to use and modify for personal or commercial projects.
+## Run Website Audit
 
-## 🤝 Contributing
+```bash
+node .agents/skills/site-audit-sync/scripts/audit-site.mjs
+```
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+## Contact
 
-## 📞 Support
-
-For issues, questions, or suggestions:
-- Open a GitHub issue
+- Medium: [medium.com/purely-being-human](https://medium.com/purely-being-human)
+- Instagram: [@purelybeinghuman](https://www.instagram.com/purelybeinghuman/)
 - Email: contact@purelybeinghuman.com
-- Visit: [purelybeinghuman.com](https://purelybeinghuman.com)
-
-## 🙏 Acknowledgments
-
-Built with:
-- [Next.js 14](https://nextjs.org)
-- [React 18](https://react.dev)
-- [Tailwind CSS](https://tailwindcss.com)
-- [Netlify](https://netlify.com)
-- [Mailchimp](https://mailchimp.com)
-
----
-
-**Let's build an authentic digital presence together!** 🚀
